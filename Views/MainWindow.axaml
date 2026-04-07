@@ -1,0 +1,45 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:RandomPasswordAvalonia.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="RandomPasswordAvalonia.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="RandomPasswordAvalonia">
+
+   <StackPanel Margin="24" Spacing="12"> 
+    <TextBlock Text="Генератор паролей" FontSize="22" FontWeight="Bold"/> 
+    <TextBlock Text="{Binding Length, StringFormat='Длина: {0}'}"/> 
+    <Slider Minimum="6" Maximum="64" Value="{Binding Length}"/> 
+ 
+    <CheckBox Content="Заглавные буквы (A-Z)" IsChecked="{Binding UseUpper}"/> 
+    <CheckBox Content="Строчные буквы (a-z)"  IsChecked="{Binding UseLower}"/> 
+    <CheckBox Content="Цифры (0-9)"           IsChecked="{Binding UseDigits}"/> 
+    <CheckBox Content="Спецсимволы (!@#...)"  IsChecked="{Binding UseSpecial}"/> 
+ 
+    <TextBox Text="{Binding Password}" IsReadOnly="True" 
+             FontFamily="Cascadia Code,Consolas" FontSize="16"/> 
+    <TextBlock Text="{Binding Strength, StringFormat='Надёжность: {0}'}"/> 
+ 
+    <StackPanel Orientation="Horizontal" Spacing="8"> 
+      <Button Content="Сгенерировать" Command="{Binding GenerateCommand}" 
+              Background="#2E75B6" Foreground="White"/> 
+      <Button Content="Копировать"    Command="{Binding CopyCommand}"/> 
+    </StackPanel> 
+  
+    <TextBlock Text="История (последние 5)" FontWeight="SemiBold" Margin="0,8,0,0"/> 
+    <ItemsControl ItemsSource="{Binding History}"> 
+      <ItemsControl.ItemTemplate> 
+        <DataTemplate> 
+          <TextBlock Text="{Binding}" FontFamily="Cascadia Code,Consolas" 
+                     Foreground="#555" FontSize="13" Margin="0,2"/> 
+        </DataTemplate> 
+      </ItemsControl.ItemTemplate> 
+    </ItemsControl> 
+  </StackPanel> 
+
+
+
+</Window>
